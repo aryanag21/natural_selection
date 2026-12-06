@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Scientific Dark Theme Tokens */
+  --bg-main: #090D13;
+  --panel-primary: #101722;
+  --panel-secondary: #151E2A;
+  --panel-elevated: #192432;
+  --border-subtle: #263342;
+  --border-focus: #35C8C0;
+  
+  --text-primary: #E8EDF4;
+  --text-secondary: #8B9AAA;
+  --text-muted: #5A6978;
+
+  --accent-primary: #35C8C0;
+  --accent-secondary: #8B7CFF;
+  --warning: #E8B94D;
+  --danger: #EF6262;
+  --success: #55C995;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Typography Hierarchy */
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.workspace-heading {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.section-heading {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.metric-number {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Panels */
+.sci-panel {
+  background-color: var(--panel-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.sci-panel-secondary {
+  background-color: var(--panel-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+}
+
+.sci-panel-elevated {
+  background-color: var(--panel-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.sci-header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Precision Progress Bars / Gauges */
+.gauge-track {
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+}
+
+/* Scientific Controls */
+.sci-btn {
+  background-color: var(--panel-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sci-btn:hover {
+  background-color: var(--panel-elevated);
+  border-color: var(--text-muted);
+}
+
+.sci-btn:active {
+  transform: translateY(1px);
+}
+
+.sci-btn-accent {
+  background-color: rgba(53, 200, 192, 0.15);
+  border-color: rgba(53, 200, 192, 0.4);
+  color: var(--accent-primary);
+}
+
+.sci-btn-accent:hover {
+  background-color: rgba(53, 200, 192, 0.25);
+  border-color: var(--accent-primary);
+}
+
+.sci-btn-danger {
+  background-color: rgba(239, 98, 98, 0.15);
+  border-color: rgba(239, 98, 98, 0.4);
+  color: var(--danger);
+}
+
+.sci-btn-danger:hover {
+  background-color: rgba(239, 98, 98, 0.25);
+  border-color: var(--danger);
+}
+
+/* Form Inputs */
+.sci-input {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.sci-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.sci-select {
+  background-color: var(--panel-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sci-select:focus {
+  border-color: var(--accent-primary);
+}
+
+/* Pulse Animation for Live Status */
+@keyframes sci-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.live {
+  background-color: var(--success);
+  box-shadow: 0 0 8px rgba(85, 201, 149, 0.6);
+  animation: sci-pulse 2s infinite ease-in-out;
+}
+
+.status-dot.paused {
+  background-color: var(--warning);
+  box-shadow: 0 0 8px rgba(232, 185, 77, 0.5);
+}
+
+.status-dot.offline {
+  background-color: var(--danger);
+}

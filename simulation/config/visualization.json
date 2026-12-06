@@ -1,0 +1,31 @@
+{
+  "theme": "dark-scientific",
+  "background_color": "#0a0c10",
+  "arena_wireframe_color": "#202a3a",
+  "grid_color": "#141c2b",
+  "state_colors": {
+    "calm": "#10b981",
+    "urgency": "#eab308",
+    "panic": "#f97316",
+    "instability": "#ef4444",
+    "dead": "#6b7280"
+  },
+  "default_color_mode": "fear",
+  "available_color_modes": ["fear", "energy", "fatigue", "wing_strength", "flight_stability", "neural_activity"],
+  "flight_trails": {
+    "enabled": true,
+    "max_trail_length": 25,
+    "decay_rate": 0.05
+  },
+  "terminal_explosion": {
+    "particle_count": 28,
+    "particle_speed": 4.5,
+    "duration_seconds": 1.2,
+    "colors": ["#ef4444", "#f97316", "#eab308", "#ffffff"]
+  },
+  "camera": {
+    "fov": 55,
+    "initial_position": [0, 45, 95],
+    "look_at": [0, 20, 0]
+  }
+}

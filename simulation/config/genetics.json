@@ -1,0 +1,24 @@
+{
+  "full_random_genome_probability": 0.001,
+  "per_gene_mutation_probability": 0.01,
+  "mutation_magnitude": 0.05,
+  "parents_per_offspring": 2,
+  "crossover_strategy": "uniform",
+  "blended_inheritance_ratio": 0.0,
+  "inbreeding_penalty_factor": 0.35,
+  "gene_ranges": {
+    "wing_strength": [0.0, 1.0],
+    "wing_endurance": [0.0, 1.0],
+    "wing_frequency": [0.0, 1.0],
+    "energy_efficiency": [0.0, 1.0],
+    "flight_stability": [0.0, 1.0],
+    "body_mass": [0.0, 1.0],
+    "fear_sensitivity": [0.0, 1.0],
+    "panic_threshold": [0.0, 1.0],
+    "panic_intensity": [0.0, 1.0],
+    "recovery_rate": [0.0, 1.0],
+    "reaction_speed": [0.0, 1.0],
+    "spatial_awareness": [0.0, 1.0],
+    "sensory_sensitivity": [0.0, 1.0]
+  }
+}
